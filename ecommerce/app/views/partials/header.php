@@ -15,7 +15,7 @@
                             <?php
                                 foreach ($categories as $i => $categ) {
                             ?>
-                                <li class="scroll-to-section"><a href="/categorie/?id=<?= $categ['id'] ?>"><?= $categ['nom'] ?></a></li>
+                                <li class="scroll-to-section"><a href="/categorie/<?= $categ['id'] ?>"><?= $categ['nom'] ?></a></li>
                             <?php 
                                 }
                             ?>
