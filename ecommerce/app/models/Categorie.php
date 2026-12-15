@@ -1,10 +1,10 @@
 <?php
-namespace app\Models;
+namespace app\models;
 
 use PDO;
 
 /** Accès à la table categorie : tout le SQL est ici. */
-class categorie
+class Categorie
 {
     public function __construct(private PDO $db) {}
 

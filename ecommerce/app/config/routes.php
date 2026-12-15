@@ -1,8 +1,22 @@
 <?php
+    use App\models\Categorie;
+
+    function page($vue, $donnee) {
+
+        $modelCateg = new Categorie(Flight::db());
+        $categs = $modelCateg->liste_categories();
+
+        Flight::render('partials/footer', [], 'footer');
+        Flight::render('partials/header', ['categories' => $categs], 'header');
+        Flight::render($vue, $donnee, 'contenu');
+        Flight::render('layout');
+    }
+
     Flight::route('/', function () {
-        Flight::render('home', ['titre' => 'Accueil']);
+        page('home', []);
     });
-    Flight::render('partials/header', ['categories' => $cats], 'header');
-    Flight::render('partials/footer', [], 'footer');
-    Flight::render('home', [], 'contenu');
-    Flight::render('layout', ['titre' => 'Accueil']);
+
+    Flight::route('/categorie@id:[0-9]+', function ($id) {
+        // echo "Travail en cours : id=". $id;
+    });
+

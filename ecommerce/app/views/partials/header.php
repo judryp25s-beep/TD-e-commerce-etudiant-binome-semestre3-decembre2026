@@ -6,15 +6,20 @@
                     <nav class="main-nav">
                         <!-- ***** Logo Start ***** -->
                         <a href="index.html" class="logo">
-                            <img src="assets/images/logo.png">
+                            <img src="/assets/images/logo.png">
                         </a>
                         <!-- ***** Logo End ***** -->
                         <!-- ***** Menu Start ***** -->
                         <ul class="nav">
                             <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
-                            <li class="scroll-to-section"><a href="#men">Men's</a></li>
-                            <li class="scroll-to-section"><a href="#women">Women's</a></li>
-                            <li class="scroll-to-section"><a href="#kids">Kid's</a></li>
+                            <?php
+                                foreach ($categories as $i => $categ) {
+                            ?>
+                                <li class="scroll-to-section"><a href="/categorie/?id=<?= $categ['id'] ?>"><?= $categ['nom'] ?></a></li>
+                            <?php 
+                                }
+                            ?>
+                            
                             <li class="submenu">
                                 <a href="javascript:;">Pages</a>
                                 <ul>
